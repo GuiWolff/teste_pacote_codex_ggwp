@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Ciclo de Vida"
+  short_description: "Descarte, cancelamento e resultado tardio"
+  default_prompt: "Use $codex-ggwp-ciclo-vida-flutter para auditar o ciclo de vida desta mudança."

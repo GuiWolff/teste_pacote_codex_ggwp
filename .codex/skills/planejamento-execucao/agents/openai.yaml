@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejamento e Execução"
+  short_description: "Planeja, fatia e executa tarefas com qualidade"
+  default_prompt: "Use $planejamento-execucao para planejar, fatiar e executar esta tarefa."

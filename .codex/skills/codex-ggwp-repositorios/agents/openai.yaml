@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Repositórios"
+  short_description: "Integrações e repositories testáveis"
+  default_prompt: "Use $codex-ggwp-repositorios para criar ou revisar este repository."

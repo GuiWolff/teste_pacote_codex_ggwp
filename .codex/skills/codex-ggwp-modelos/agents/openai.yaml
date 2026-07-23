@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Modelos"
+  short_description: "Models Dart e serialização segura"
+  default_prompt: "Use $codex-ggwp-modelos para criar ou revisar este model Dart."

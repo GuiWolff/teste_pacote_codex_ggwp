@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Flutter Dev"
+  short_description: "Guia Flutter local e arquitetura-alvo"
+  default_prompt: "Use $codex-ggwp-flutter-dev para implementar ou revisar esta mudança Flutter."

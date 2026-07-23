@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Serviços"
+  short_description: "Regras e coordenação fora da UI"
+  default_prompt: "Use $codex-ggwp-servicos para criar ou revisar este service."

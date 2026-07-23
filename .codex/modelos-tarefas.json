@@ -1,0 +1,100 @@
+{
+  "versao": 1,
+  "objetivo": "Equilibrar qualidade, velocidade e consumo de tokens no planejamento e na execucao de tarefas fatiadas.",
+  "cli": {
+    "modelo": "--model",
+    "esforco": "-c model_reasoning_effort=\"[ESFORCO]\""
+  },
+  "perfil_padrao": "execucao_padrao",
+  "perfis": {
+    "pesquisa_textual": {
+      "modelo": "gpt-5.6-luna",
+      "esforco": "low",
+      "usar_quando": [
+        "localizar textos, simbolos, imports, caminhos e referencias com rg",
+        "inventariar arquivos sem decidir arquitetura",
+        "conferir presenca ou ausencia de padroes objetivos"
+      ],
+      "nao_usar_quando": [
+        "a pesquisa exigir decisao arquitetural",
+        "a etapa alterar comportamento nao trivial"
+      ]
+    },
+    "planejamento_localizado": {
+      "modelo": "gpt-5.6-terra",
+      "esforco": "medium",
+      "usar_quando": [
+        "planejar mudanca pequena ou moderada em uma responsabilidade",
+        "definir slices de baixo ou medio risco sem migracao arquitetural"
+      ]
+    },
+    "analise_arquitetural": {
+      "modelo": "gpt-5.6-sol",
+      "esforco": "high",
+      "usar_quando": [
+        "analisar ou decidir arquitetura, fronteiras e responsabilidades",
+        "planejar migracao estrutural ou mudanca transversal",
+        "avaliar alto risco de regressao, concorrencia ou ciclo de vida complexo"
+      ]
+    },
+    "execucao_mecanica": {
+      "modelo": "gpt-5.6-luna",
+      "esforco": "low",
+      "usar_quando": [
+        "aplicar renomeacao, import ou substituicao previamente especificada",
+        "executar auditoria ou validacao deterministica sem diagnostico complexo",
+        "atualizar documentacao ou contrato sem redefinir comportamento"
+      ],
+      "nao_usar_quando": [
+        "a etapa exigir inferir regra de negocio",
+        "a etapa alterar estado, concorrencia ou contrato publico de forma nao trivial"
+      ]
+    },
+    "execucao_localizada": {
+      "modelo": "gpt-5.6-luna",
+      "esforco": "medium",
+      "usar_quando": [
+        "implementar mudanca pequena, localizada e bem especificada",
+        "criar ou ajustar testes diretos de comportamento conhecido"
+      ]
+    },
+    "execucao_padrao": {
+      "modelo": "gpt-5.6-terra",
+      "esforco": "medium",
+      "usar_quando": [
+        "implementar tarefa Dart ou Flutter de complexidade moderada",
+        "coordenar mais de uma camada com arquitetura ja definida",
+        "diagnosticar e corrigir falha comum de teste ou analyze"
+      ]
+    },
+    "execucao_complexa": {
+      "modelo": "gpt-5.6-sol",
+      "esforco": "high",
+      "usar_quando": [
+        "implementar migracao arquitetural ou mudanca transversal",
+        "alterar concorrencia, ciclo de vida, estado reativo ou contrato publico de alto risco",
+        "corrigir falha persistente cuja causa permaneceu ambigua apos tentativa com execucao_padrao"
+      ]
+    }
+  },
+  "roteamento": {
+    "prioridade_em_caso_de_multiplos_perfis": [
+      "execucao_complexa",
+      "analise_arquitetural",
+      "execucao_padrao",
+      "planejamento_localizado",
+      "execucao_localizada",
+      "execucao_mecanica",
+      "pesquisa_textual"
+    ],
+    "regras": [
+      "Classifique cada prompt mestre sem slices e cada slice pelo trabalho dominante da propria execucao.",
+      "Use pesquisa_textual somente quando a execucao for de pesquisa objetiva isolada; uma busca auxiliar dentro de implementacao nao troca o perfil da execucao.",
+      "Quando uma execucao combinar responsabilidades inseparaveis, escolha o primeiro perfil aplicavel na lista de prioridade.",
+      "Nao eleve o perfil apenas pelo tamanho do repositorio ou pela quantidade de arquivos encontrados.",
+      "Eleve de execucao_padrao para execucao_complexa somente com risco concreto registrado no prompt ou falha persistente com causa ambigua.",
+      "Nao use esforco xhigh, max ou ultra neste fluxo sem pedido explicito do usuario.",
+      "Se um modelo ou esforco configurado estiver indisponivel, pare e reporte o perfil solicitado; nao substitua silenciosamente por um perfil mais caro."
+    ]
+  }
+}

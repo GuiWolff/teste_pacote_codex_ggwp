@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Enums"
+  short_description: "Enums Dart e contratos de serialização"
+  default_prompt: "Use $codex-ggwp-enums para criar ou revisar este enum Dart."

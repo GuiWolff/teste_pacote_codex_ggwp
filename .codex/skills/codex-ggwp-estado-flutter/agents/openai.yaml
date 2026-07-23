@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Estado Flutter"
+  short_description: "Estado local, compartilhado e reconstruções"
+  default_prompt: "Use $codex-ggwp-estado-flutter para revisar o gerenciamento de estado desta tarefa."

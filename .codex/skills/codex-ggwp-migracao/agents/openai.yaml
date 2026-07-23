@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Migração"
+  short_description: "Adapta código externo sem pressupostos"
+  default_prompt: "Use $codex-ggwp-migracao para adaptar este código externo ao projeto."

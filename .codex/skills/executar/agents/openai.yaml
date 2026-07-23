@@ -1,0 +1,4 @@
+interface:
+  display_name: "Executar"
+  short_description: "Orquestra um planejamento já preparado"
+  default_prompt: "Use $executar para orquestrar um planejamento criado anteriormente por $planejar."

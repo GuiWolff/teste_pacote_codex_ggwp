@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Rule Manager"
+  short_description: "Governança de regras e skills locais"
+  default_prompt: "Use $codex-ggwp-rule-manager para revisar esta regra persistente."

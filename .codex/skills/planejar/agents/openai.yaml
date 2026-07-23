@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejar"
+  short_description: "Cria planos e slices sem executar a tarefa"
+  default_prompt: "Use $planejar para analisar e preparar o planejamento executável desta tarefa."

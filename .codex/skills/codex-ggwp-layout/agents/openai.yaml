@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex GGWP Layout"
+  short_description: "Layout Flutter responsivo e verificável"
+  default_prompt: "Use $codex-ggwp-layout para revisar o layout deste widget ou fluxo."
