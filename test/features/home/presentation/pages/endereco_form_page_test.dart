@@ -11,7 +11,15 @@ void main() {
   testWidgets('exibe campos e valida os campos obrigatórios', (tester) async {
     await tester.pumpWidget(_app(_ViaCepFake()));
 
-    for (final label in ['CEP', 'Logradouro', 'Número', 'Complemento', 'Bairro', 'Cidade', 'UF']) {
+    for (final label in [
+      'CEP',
+      'Logradouro',
+      'Número',
+      'Complemento',
+      'Bairro',
+      'Cidade',
+      'UF',
+    ]) {
       expect(find.text(label), findsOneWidget);
     }
     await _tocarEmSalvar(tester);
@@ -44,27 +52,29 @@ void main() {
     expect(_valorDoCampo(tester, 4), 'Centro');
   });
 
-  testWidgets('resposta com strings vazias limpa campos mapeados e preserva número',
-      (tester) async {
-    final repository = _ViaCepFake(respostaVazia: true);
-    await tester.pumpWidget(_app(repository));
-    await tester.enterText(find.byType(TextFormField).at(1), 'Valor antigo');
-    await tester.enterText(find.byType(TextFormField).at(2), '99');
-    await tester.enterText(find.byType(TextFormField).at(3), 'Bloco antigo');
-    await tester.enterText(find.byType(TextFormField).at(4), 'Bairro antigo');
-    await tester.enterText(find.byType(TextFormField).at(5), 'Cidade antiga');
-    await tester.enterText(find.byType(TextFormField).at(6), 'SP');
+  testWidgets(
+    'resposta com strings vazias limpa campos mapeados e preserva número',
+    (tester) async {
+      final repository = _ViaCepFake(respostaVazia: true);
+      await tester.pumpWidget(_app(repository));
+      await tester.enterText(find.byType(TextFormField).at(1), 'Valor antigo');
+      await tester.enterText(find.byType(TextFormField).at(2), '99');
+      await tester.enterText(find.byType(TextFormField).at(3), 'Bloco antigo');
+      await tester.enterText(find.byType(TextFormField).at(4), 'Bairro antigo');
+      await tester.enterText(find.byType(TextFormField).at(5), 'Cidade antiga');
+      await tester.enterText(find.byType(TextFormField).at(6), 'SP');
 
-    await tester.enterText(find.byType(TextFormField).at(0), '01001000');
-    await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).at(0), '01001000');
+      await tester.pumpAndSettle();
 
-    expect(_valorDoCampo(tester, 1), isEmpty);
-    expect(_valorDoCampo(tester, 2), '99');
-    expect(_valorDoCampo(tester, 3), isEmpty);
-    expect(_valorDoCampo(tester, 4), isEmpty);
-    expect(_valorDoCampo(tester, 5), isEmpty);
-    expect(_valorDoCampo(tester, 6), isEmpty);
-  });
+      expect(_valorDoCampo(tester, 1), isEmpty);
+      expect(_valorDoCampo(tester, 2), '99');
+      expect(_valorDoCampo(tester, 3), isEmpty);
+      expect(_valorDoCampo(tester, 4), isEmpty);
+      expect(_valorDoCampo(tester, 5), isEmpty);
+      expect(_valorDoCampo(tester, 6), isEmpty);
+    },
+  );
 
   testWidgets('mostra erro funcional da consulta', (tester) async {
     final repository = _ViaCepFake(falhar: true);
@@ -84,7 +94,8 @@ void main() {
             onPressed: () async {
               resultado = await Navigator.of(context).push<Endereco>(
                 MaterialPageRoute(
-                  builder: (_) => EnderecoFormPage(viaCepRepository: _ViaCepFake()),
+                  builder: (_) =>
+                      EnderecoFormPage(viaCepRepository: _ViaCepFake()),
                 ),
               );
             },
@@ -114,7 +125,6 @@ void main() {
     expect(resultado!.numero, '10');
     expect(resultado!.cep, '01001000');
   });
-
 }
 
 Widget _app(_ViaCepFake repository) {
@@ -123,15 +133,17 @@ Widget _app(_ViaCepFake repository) {
 
 Future<void> _tocarEmSalvar(WidgetTester tester) async {
   final salvar = find.widgetWithText(FilledButton, 'Salvar endereço');
-  final formularioRolavel = find.byType(Scrollable).first;
   expect(salvar, findsOneWidget);
-  expect(formularioRolavel, findsOneWidget);
-  await tester.scrollUntilVisible(salvar, 500, scrollable: formularioRolavel);
+  await tester.ensureVisible(salvar);
+  await tester.pumpAndSettle();
   await tester.tap(salvar);
 }
 
 String _valorDoCampo(WidgetTester tester, int indice) {
-  return tester.widget<TextFormField>(find.byType(TextFormField).at(indice)).controller!.text;
+  return tester
+      .widget<TextFormField>(find.byType(TextFormField).at(indice))
+      .controller!
+      .text;
 }
 
 class _ViaCepFake implements ViaCepRepository {
