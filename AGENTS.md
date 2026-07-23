@@ -23,4 +23,5 @@ Este arquivo deve permanecer pequeno. Regras detalhadas ficam em `.codex/rules/`
 - Quando o objetivo invocar `$planejar` ou pedir somente planejamento, siga `.codex/skills/planejar/SKILL.md` e encerre sem implementar ou orquestrar.
 - Quando o objetivo invocar `$executar` ou pedir a execução de um planejamento criado por `$planejar`, siga `.codex/skills/executar/SKILL.md`.
 - Quando o objetivo invocar `$planejamento-execucao`, citar `.codex/fluxo-tarefas.md` ou pedir planejamento e execução no mesmo fluxo, siga `.codex/skills/planejamento-execucao/SKILL.md`.
+- Quando o objetivo invocar `@.codex/update.md` ou pedir atualização incremental deste pacote, siga `.codex/update.md`, preserve arquivos existentes e converta somente os novos artefatos relatados pelo instalador.
 - Para tarefas puramente informativas e sem impacto no projeto, não carregue arquivos complementares.
