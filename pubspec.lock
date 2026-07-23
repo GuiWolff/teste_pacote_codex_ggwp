@@ -83,10 +83,10 @@ packages:
     description:
       path: "."
       ref: dart_run
-      resolved-ref: fe182d91d20b9755c04fda0c9f4579a25329df3a
+      resolved-ref: "0247fdcea5d14c2a6f7b2614aa3486f2221b10e7"
       url: "https://github.com/GuiWolff/flutter_codex_ggwp.git"
     source: git
-    version: "0.1.0"
+    version: "0.2.0"
   flutter_lints:
     dependency: "direct dev"
     description:
